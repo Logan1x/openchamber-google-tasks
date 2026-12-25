@@ -1,0 +1,48 @@
+{
+  "name": "google-tasks",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Google Tasks in the OpenChamber sidebar panel.",
+  "license": "MIT",
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.11.2"
+    },
+    "id": "google-tasks",
+    "name": "Google Tasks",
+    "icon": "icon.svg",
+    "contributes": {
+      "panel": {
+        "entry": "panel/index.html"
+      },
+      "integration": {
+        "name": "Google Tasks",
+        "description": "Shows and updates your Google Tasks.",
+        "oauth": {
+          "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent",
+          "tokenUrl": "https://oauth2.googleapis.com/token",
+          "apiOrigin": "https://tasks.googleapis.com",
+          "scopes": [
+            "https://www.googleapis.com/auth/tasks"
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.11.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

@@ -101,7 +101,7 @@ npm run build   # writes panel/main.js from src/main.ts
 
 ```text
 package.json             manifest (panel + Google OAuth integration)
-icon.svg                 custom rail icon
+icon.svg                 custom mask-ready checklist rail icon
 panel/index.html         HTML shell
 panel/main.js            built browser bundle (esbuild IIFE)
 scripts/build.mjs        esbuild config
